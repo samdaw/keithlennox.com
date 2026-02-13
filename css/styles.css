@@ -287,11 +287,11 @@ h1, h2, h3 {
 }
 
 .nav-hamburger[aria-expanded="true"] svg line:first-child {
-  transform: rotate(45deg) translateY(6px);
+  opacity: 0;
 }
 
 .nav-hamburger[aria-expanded="true"] svg line:nth-child(2) {
-  opacity: 0;
+  transform: rotate(45deg) translateY(6px);
 }
 
 .nav-hamburger[aria-expanded="true"] svg line:last-child {
