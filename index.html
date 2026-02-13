@@ -8,9 +8,17 @@
   <meta property="og:title" content="Keith Lennox — Science-Fiction Author">
   <meta property="og:description" content="Keith Lennox is a science-fiction author based in Dorset, UK.">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://keithlennox.com/">
+  <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/images/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/images/favicon/site.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body id="top">
@@ -24,7 +32,7 @@
           <a href="index.html">Keith Lennox</a>
         </div>
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="index.html" class="active">About</a>
+          <a href="index.html" class="active" aria-current="page">About</a>
           <a href="book.html">Books</a>
           <a href="contact.html">Contact</a>
         </nav>
@@ -36,7 +44,7 @@
 
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
-      <a href="index.html" class="active">About</a>
+      <a href="index.html" class="active" aria-current="page">About</a>
       <a href="book.html">Books</a>
       <a href="contact.html">Contact</a>
     </div>
@@ -58,7 +66,10 @@
         <div class="row landscape-row reveal">
           <div class="card landscape-card">
             <div class="img-landscape">
-              <img src="assets/images/keith-lennox.jpg" alt="Keith Lennox in a landscape setting">
+              <picture>
+                <source media="(min-width: 48rem)" srcset="assets/images/keith-lennox-desktop.jpg" width="2582" height="1480">
+                <img src="assets/images/keith-lennox.jpg" alt="Keith Lennox in a landscape setting" width="2000" height="1750">
+              </picture>
             </div>
             <p class="body-text--large">Keith Lennox was born in Bath, UK, and has lived in Zimbabwe, Scandinavia and France. He and his family now enjoy the amazing Area of Outstanding Natural Beauty in Dorset, UK. He has worked as an investment advisor, international charity fundraiser and a musician, performing in the UK and Europe.</p>
           </div>
@@ -68,14 +79,20 @@
         <div class="row portrait-row">
           <div class="card portrait-card reveal">
             <div class="img-portrait">
-              <img src="assets/images/keith-lennox-portrait.jpg" alt="Portrait of Keith Lennox">
+              <picture>
+                <source media="(min-width: 48rem)" srcset="assets/images/keith-lennox-portrait-deskotp.jpg" width="1536" height="2048">
+                <img src="assets/images/keith-lennox-portrait.jpg" alt="Portrait of Keith Lennox" width="1456" height="1908" loading="lazy">
+              </picture>
             </div>
             <p class="body-text--large">He has written several short stories, including two young adult novels and is a graduate of the MA program in Creative Writing at Bath Spa University. His first adult novel, From One World to Another, began life as a manuscript for the MA.</p>
           </div>
           <div class="card book-card-cell reveal">
             <a href="book.html" class="book-card">
               <div class="book-card-cover">
-                <img src="assets/images/from-one-world-to-another.jpg" alt="Cover of From One World to Another by Keith Lennox">
+                <picture>
+                  <source media="(min-width: 48rem)" srcset="assets/images/from-one-world-to-another-desktop.jpg" width="1200" height="1854">
+                  <img src="assets/images/from-one-world-to-another.jpg" alt="Cover of From One World to Another by Keith Lennox" width="1200" height="1854" loading="lazy">
+                </picture>
               </div>
               <div class="book-card-details">
                 <p>Introducing Keith Lennox's latest novel, <em>From One World to Another</em>.</p>
@@ -97,13 +114,13 @@
           </div>
           <div class="footer-social">
             <div class="footer-social-links">
-              <a href="https://instagram.com/keithlennox" aria-label="Instagram">
+              <a href="https://www.instagram.com/KeithLennox_Author" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in new tab)">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
               </a>
-              <a href="https://facebook.com/keithlennox" aria-label="Facebook">
+              <a href="https://www.facebook.com/profile.php?id=61588073370862" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in new tab)">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
               </a>
-              <a href="https://x.com/keithlennox" aria-label="X (Twitter)">
+              <a href="https://x.com/KLennox_Author" target="_blank" rel="noopener noreferrer" aria-label="X (opens in new tab)">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
               </a>
             </div>
@@ -120,7 +137,7 @@
     </footer>
   </div>
 
-  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

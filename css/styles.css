@@ -273,14 +273,29 @@ h1, h2, h3 {
   justify-content: center;
   margin-left: auto;
   padding: var(--space-2-5) var(--space-1);
-  background: none;
-  border: none;
 }
 
 .nav-hamburger svg {
   width: 1.75rem;
   height: 1.75rem;
   color: var(--foreground-90);
+}
+
+.nav-hamburger svg line {
+  transition: transform 0.3s ease, opacity 0.2s ease;
+  transform-origin: 12px 12px;
+}
+
+.nav-hamburger[aria-expanded="true"] svg line:first-child {
+  transform: rotate(45deg) translateY(6px);
+}
+
+.nav-hamburger[aria-expanded="true"] svg line:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-hamburger[aria-expanded="true"] svg line:last-child {
+  transform: rotate(-45deg) translateY(-6px);
 }
 
 @media (min-width: 48rem) {
@@ -514,14 +529,14 @@ h1, h2, h3 {
 
 .divider-line {
   height: 1px;
-  background-color: var(--foreground-90);
+  background-color: var(--foreground-30);
 }
 
 /* --- Hero (Home) --- */
 .hero-name {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 7.5rem;
+  font-size: 5rem;
   line-height: 0.97;
   letter-spacing: -3.6px;
   color: var(--foreground-90);
@@ -595,7 +610,7 @@ h1, h2, h3 {
 }
 
 .body-text p + p {
-  margin-top: 0.9375rem;
+  margin-top: 1rem;
 }
 
 .body-text--large {
@@ -609,20 +624,6 @@ h1, h2, h3 {
 }
 
 /* --- Images --- */
-.img-rounded {
-  border-radius: var(--rounded);
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.img-cover {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--rounded);
-}
-
 .img-landscape {
   aspect-ratio: 1088 / 632;
   overflow: hidden;
@@ -693,12 +694,6 @@ h1, h2, h3 {
   color: var(--foreground-90);
 }
 
-@media (min-width: 48rem) {
-  .book-card-details {
-    font-size: 1rem;
-  }
-}
-
 .book-card-details em {
   font-style: italic;
   font-weight: 500;
@@ -735,12 +730,30 @@ h1, h2, h3 {
   }
 }
 
+.book-section .btn {
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .book-section .btn {
+    width: auto;
+  }
+}
+
 .book-quote {
   margin-bottom: var(--space-2);
 }
 
 .book-quote:last-child {
   margin-bottom: 0;
+}
+
+blockquote.book-quote {
+  padding: 0;
+}
+
+.book-quote cite {
+  font-style: normal;
 }
 
 .book-quote-text {
@@ -774,6 +787,10 @@ h1, h2, h3 {
   font-weight: 500;
 }
 
+.body-text p + p:has(.book-detail-label) {
+  margin-top: 0;
+}
+
 /* --- Contact Page --- */
 .contact-intro {
   font-size: 1rem;
@@ -788,7 +805,7 @@ h1, h2, h3 {
 }
 
 .contact-intro p + p {
-  margin-top: 0.9375rem;
+  margin-top: 1rem;
 }
 
 .contact-form {
@@ -840,8 +857,8 @@ h1, h2, h3 {
 
 .form-input:focus {
   outline: none;
-  border-width: 2px;
   border-color: var(--foreground-80);
+  box-shadow: inset 0 0 0 1px var(--foreground-80);
 }
 
 .form-textarea {
@@ -873,7 +890,7 @@ h1, h2, h3 {
 .error-code {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 7.5rem;
+  font-size: 5rem;
   line-height: 0.97;
   letter-spacing: -3.6px;
   color: var(--foreground-90);
@@ -972,10 +989,16 @@ button:focus:not(:focus-visible) {
   }
 
   .book-card-cell {
-    grid-column: 2 / 5;
+    grid-column: 1 / 6;
     grid-row: 1;
     display: flex;
     align-items: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .book-card-cell {
+    grid-column: 2 / 5;
   }
 }
 
@@ -1073,6 +1096,11 @@ button:focus:not(:focus-visible) {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
+}
+
+.footer.reveal {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
