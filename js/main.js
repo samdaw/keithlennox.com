@@ -6,19 +6,50 @@
   var mobileMenu = document.getElementById('mobile-menu');
 
   if (hamburger && mobileMenu) {
+    var menuLinks = mobileMenu.querySelectorAll('a');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close menu');
+      document.body.style.overflow = 'hidden';
+      if (menuLinks.length) menuLinks[0].focus();
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
+      document.body.style.overflow = '';
+      hamburger.focus();
+    }
+
     hamburger.addEventListener('click', function () {
-      var isOpen = mobileMenu.classList.contains('open');
-      mobileMenu.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', String(!isOpen));
-      document.body.style.overflow = isOpen ? '' : 'hidden';
+      if (mobileMenu.classList.contains('open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-        mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-        hamburger.focus();
+        closeMenu();
+      }
+
+      // Focus trap within mobile menu
+      if (e.key === 'Tab' && mobileMenu.classList.contains('open')) {
+        var focusable = [hamburger].concat(Array.from(menuLinks));
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
@@ -100,13 +131,22 @@
       submitBtn.textContent = 'Sending...';
       submitBtn.disabled = true;
 
+      var object = {};
+      new FormData(contactForm).forEach(function (value, key) {
+        object[key] = value;
+      });
+
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        body: new FormData(contactForm),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(object),
       })
         .then(function (response) {
           return response.json().then(function (data) {
-            if (response.ok) {
+            if (data.success) {
               alert('Success! Your message has been sent.');
               contactForm.reset();
             } else {
